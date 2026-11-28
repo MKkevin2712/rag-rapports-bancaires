@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets (clés d'API éventuelles) : ne jamais les publier
+.env
+
+# Données : les PDF des banques ne sont pas republiés (ils se téléchargent depuis leurs sites)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Base vectorielle locale (recalculable)
+chroma/
