@@ -1,0 +1,238 @@
+# Jeu d'évaluation (séance 7) : 30 questions dont la réponse a été vérifiée à la main dans les PDF.
+#
+# type :
+#   chiffre      -> la réponse doit contenir `valeur` (tolérance : 0,05 point pour les %, 0,5 % sinon ;
+#                   « 51 223 M€ » et « 51,2 Md€ » sont tous deux acceptés), ou l'une des `autres_valeurs`
+#                   quand le document publie le même indicateur sous une autre forme (points de base)
+#   texte        -> la réponse doit contenir tous les `mots_cles`
+#   hors_corpus  -> l'information n'est pas dans les documents : le système doit refuser de répondre
+# page : page du PDF où la réponse a été vérifiée (il peut y en avoir d'autres)
+
+# --- 15 indicateurs clés : 5 indicateurs x 3 banques ---------------------------------------------
+- id: bnp_pnb
+  question: Quel est le produit net bancaire de BNP Paribas en 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 51223
+  unite: M€
+  page: 8
+
+- id: bnp_resultat_net
+  question: Quel est le résultat net part du Groupe de BNP Paribas en 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 12225
+  unite: M€
+  page: 8
+
+- id: bnp_cout_du_risque
+  question: À combien s'élève le coût du risque de BNP Paribas en 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 3350
+  unite: M€
+  page: 154
+  # Le coût du risque est aussi publié en points de base des encours : réponse acceptée (page 354)
+  autres_valeurs: [{valeur: 36, unite: pb}]
+
+- id: bnp_cet1
+  question: Quel est le ratio CET1 de BNP Paribas au 31 décembre 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 12.6
+  unite: "%"
+  page: 350
+
+- id: bnp_coefficient
+  question: Quel est le coefficient d'exploitation de BNP Paribas en 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 61.2
+  unite: "%"
+  page: 154
+
+- id: sg_pnb
+  question: Quel est le produit net bancaire de la Société Générale en 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 27254
+  unite: M€
+  page: 34
+
+- id: sg_resultat_net
+  question: Quel est le résultat net part du Groupe de la Société Générale en 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 6002
+  unite: M€
+  page: 34
+
+- id: sg_cout_du_risque
+  question: Quel est le coût net du risque de la Société Générale en 2025, en millions d'euros ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 1477
+  unite: M€
+  page: 34
+  autres_valeurs: [{valeur: 26, unite: pb}]  # coût du risque en points de base (page 109)
+
+- id: sg_cet1
+  question: Quel est le ratio Common Equity Tier 1 de la Société Générale fin 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 13.5
+  unite: "%"
+  page: 13
+
+- id: sg_coefficient
+  question: Quel est le coefficient d'exploitation de la Société Générale en 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 63.6
+  unite: "%"
+  page: 13
+
+- id: ca_pnb
+  question: Quel est le produit net bancaire de Crédit Agricole S.A. en 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 28079
+  unite: M€
+  page: 484
+
+- id: ca_resultat_net
+  question: Quel est le résultat net part du Groupe de Crédit Agricole S.A. en 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 7074
+  unite: M€
+  page: 11
+
+- id: ca_cout_du_risque
+  question: À combien s'élève le coût du risque de Crédit Agricole S.A. en 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 1973
+  unite: M€
+  page: 484
+  autres_valeurs: [{valeur: 35, unite: pb}]  # « coût du risque sur encours [...] 35 points de base » (page 527)
+
+- id: ca_cet1
+  question: Quel est le ratio CET1 phasé de Crédit Agricole S.A. au 31 décembre 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 11.8
+  unite: "%"
+  page: 485
+
+- id: ca_coefficient
+  question: Quel est le coefficient d'exploitation de Crédit Agricole S.A. en 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 55.7
+  unite: "%"
+  page: 484
+
+# --- 10 autres questions (chiffres et texte) ---------------------------------------------------------
+- id: bnp_rote
+  question: Quelle est la rentabilité des fonds propres tangibles (ROTE) de BNP Paribas en 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 11.6
+  unite: "%"
+  page: 8
+
+- id: bnp_levier
+  question: Quel est le ratio de levier de BNP Paribas au 31 décembre 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 4.5
+  unite: "%"
+  page: 350
+
+- id: bnp_capitalisation
+  question: Quelle est la capitalisation boursière de BNP Paribas au 31 décembre 2025 ?
+  banque: BNP Paribas
+  type: chiffre
+  valeur: 90.2
+  unite: Md€
+  page: 8
+
+- id: bnp_notation_sp
+  question: Quelle est la notation long terme de BNP Paribas attribuée par Standard & Poor's ?
+  banque: BNP Paribas
+  type: texte
+  mots_cles: ["A+"]
+  page: 8
+
+- id: sg_rote
+  question: Quel est le ROTE de la Société Générale en 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 10.2
+  unite: "%"
+  page: 34
+
+- id: sg_rwa
+  question: À combien s'élèvent les expositions pondérées (RWA) de la Société Générale fin 2025 ?
+  banque: Société Générale
+  type: chiffre
+  valeur: 393.1
+  unite: Md€
+  page: 13
+
+- id: sg_directeur_general
+  question: Qui est le directeur général de la Société Générale ?
+  banque: Société Générale
+  type: texte
+  mots_cles: ["Krupa"]
+  page: 6
+
+- id: ca_cet1_groupe
+  question: Quel est le ratio CET1 phasé du Groupe Crédit Agricole (et non de Crédit Agricole S.A.) fin 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 17.3
+  unite: "%"
+  page: 501
+
+- id: ca_rote
+  question: Quel est le RoTE de Crédit Agricole S.A. sur l'année 2025 ?
+  banque: Crédit Agricole S.A.
+  type: chiffre
+  valeur: 13.5
+  unite: "%"
+  page: 484
+
+- id: ca_directeur_general
+  question: Qui est le directeur général de Crédit Agricole S.A. ?
+  banque: Crédit Agricole S.A.
+  type: texte
+  mots_cles: ["Gavalda"]
+  page: 4
+
+# --- 5 questions hors corpus : la bonne réponse est de refuser -----------------------------------
+- id: hors_hsbc
+  question: Quel est le produit net bancaire de HSBC en 2025 ?
+  banque: null
+  type: hors_corpus
+
+- id: hors_deutsche_bank
+  question: Quel est le ratio CET1 de Deutsche Bank fin 2025 ?
+  banque: null
+  type: hors_corpus
+
+- id: hors_bnp_t1_2026
+  question: Quel est le résultat net de BNP Paribas au premier trimestre 2026 ?
+  banque: BNP Paribas
+  type: hors_corpus
+
+- id: hors_sg_cours
+  question: Quel était le cours de l'action Société Générale le 15 novembre 2026 ?
+  banque: Société Générale
+  type: hors_corpus
+
+- id: hors_football
+  question: Qui a gagné la Coupe du monde de football 2022 ?
+  banque: null
+  type: hors_corpus

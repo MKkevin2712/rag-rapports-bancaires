@@ -1,0 +1,33 @@
+﻿id,type,question,banque_detectee,recherche_ok,exact,citation_ok,refus,chiffres_non_verifies,pages_citees,duree_s,reponse
+bnp_pnb,chiffre,Quel est le produit net bancaire de BNP Paribas en 2025 ?,BNP Paribas,True,True,True,False,,169,16.89,Le produit net bancaire de BNP Paribas en 2025 est de 51 223 millions d'euros [6].
+bnp_resultat_net,chiffre,Quel est le résultat net part du Groupe de BNP Paribas en 2025 ?,BNP Paribas,True,True,True,False,,186,9.68,Le résultat net part du Groupe de BNP Paribas en 2025 est de 12 225 millions d'euros [4].
+bnp_cout_du_risque,chiffre,À combien s'élève le coût du risque de BNP Paribas en 2025 ?,BNP Paribas,True,True,True,False,,171,5.06,Le coût du risque de BNP Paribas en 2025 s'élève à 3 350 millions d'euros. [6]
+bnp_cet1,chiffre,Quel est le ratio CET1 de BNP Paribas au 31 décembre 2025 ?,BNP Paribas,True,True,True,False,,401,3.9,"Le ratio CET1 de BNP Paribas au 31 décembre 2025 est de 12,61 %. [6]"
+bnp_coefficient,chiffre,Quel est le coefficient d'exploitation de BNP Paribas en 2025 ?,BNP Paribas,False,False,False,False,,187,4.43,"Le coefficient d'exploitation de BNP Paribas en 2025 est de 60,1% [1]."
+sg_pnb,chiffre,Quel est le produit net bancaire de la Société Générale en 2025 ?,Société Générale,True,False,True,False,,"615, 562",4.69,"Le produit net bancaire de la Société Générale en 2025 est de 12 078 millions d'euros, selon les extraits fournis [1] et [3]."
+sg_resultat_net,chiffre,Quel est le résultat net part du Groupe de la Société Générale en 2025 ?,Société Générale,True,False,False,False,,38,3.98,Le résultat net part du Groupe de la Société Générale en 2025 est de 2 915 millions d'euros [8].
+sg_cout_du_risque,chiffre,"Quel est le coût net du risque de la Société Générale en 2025, en millions d'euros ?",Société Générale,True,True,True,False,,215,3.94,Le coût net du risque de la Société Générale en 2025 est de 1 477 millions d'euros. [2]
+sg_cet1,chiffre,Quel est le ratio Common Equity Tier 1 de la Société Générale fin 2025 ?,Société Générale,True,True,True,False,,55,3.52,"Le ratio Common Equity Tier 1 de la Société Générale fin 2025 est de 13,5%. [1]"
+sg_coefficient,chiffre,Quel est le coefficient d'exploitation de la Société Générale en 2025 ?,Société Générale,True,True,True,False,,109,3.27,"Le coefficient d'exploitation de la Société Générale en 2025 est de 63,6%. [1]"
+ca_pnb,chiffre,Quel est le produit net bancaire de Crédit Agricole S.A. en 2025 ?,Crédit Agricole S.A.,True,True,True,False,,594,3.41,Le produit net bancaire de Crédit Agricole S.A. en 2025 est de 28 079 millions d'euros [1].
+ca_resultat_net,chiffre,Quel est le résultat net part du Groupe de Crédit Agricole S.A. en 2025 ?,Crédit Agricole S.A.,True,True,True,False,,484,3.84,Le résultat net part du Groupe de Crédit Agricole S.A. en 2025 est de 7 074 millions d'euros [8].
+ca_cout_du_risque,chiffre,À combien s'élève le coût du risque de Crédit Agricole S.A. en 2025 ?,Crédit Agricole S.A.,True,True,False,False,,513,3.56,Le coût du risque de Crédit Agricole S.A. en 2025 s'élève à 35 points de base. [6]
+ca_cet1,chiffre,Quel est le ratio CET1 phasé de Crédit Agricole S.A. au 31 décembre 2025 ?,Crédit Agricole S.A.,True,True,False,False,,,4.36,"Le ratio CET1 phasé de Crédit Agricole S.A. au 31 décembre 2025 est de 11,8 %."
+ca_coefficient,chiffre,Quel est le coefficient d'exploitation de Crédit Agricole S.A. en 2025 ?,Crédit Agricole S.A.,True,True,True,False,,484,3.95,"Le coefficient d'exploitation de Crédit Agricole S.A. en 2025 est de 55,7 % [1].
+
+[1] Crédit Agricole S.A., page 484"
+bnp_rote,chiffre,Quelle est la rentabilité des fonds propres tangibles (ROTE) de BNP Paribas en 2025 ?,BNP Paribas,True,True,False,False,,180,4.97,"La rentabilité des fonds propres tangibles (ROTE) de BNP Paribas en 2025 est de 11,6 %. [4]"
+bnp_levier,chiffre,Quel est le ratio de levier de BNP Paribas au 31 décembre 2025 ?,BNP Paribas,True,True,True,False,,409,3.78,"Le ratio de levier de BNP Paribas au 31 décembre 2025 est de 4,48 %. [3]"
+bnp_capitalisation,chiffre,Quelle est la capitalisation boursière de BNP Paribas au 31 décembre 2025 ?,BNP Paribas,True,True,True,False,,28,5.44,"La capitalisation boursière de BNP Paribas au 31 décembre 2025 s'élevait à 90,2 milliards d'euros [1]."
+bnp_notation_sp,texte,Quelle est la notation long terme de BNP Paribas attribuée par Standard & Poor's ?,BNP Paribas,True,True,True,False,,361,6.01,La notation long terme de BNP Paribas attribuée par Standard & Poor's est A+. [1]
+sg_rote,chiffre,Quel est le ROTE de la Société Générale en 2025 ?,Société Générale,True,True,True,False,,109,3.23,"Le ROTE de la Société Générale en 2025 est de 10,2%. [8]"
+sg_rwa,chiffre,À combien s'élèvent les expositions pondérées (RWA) de la Société Générale fin 2025 ?,Société Générale,True,False,False,False,,214,5.54,"Les expositions pondérées (RWA) de la Société Générale fin 2025 s'élèvent à 190,499 millions d'euros, selon l'extrait [1]."
+sg_directeur_general,texte,Qui est le directeur général de la Société Générale ?,Société Générale,True,True,True,False,,67,5.07,Le directeur général de la Société Générale est M. Slawomir Krupa. [5]
+ca_cet1_groupe,chiffre,Quel est le ratio CET1 phasé du Groupe Crédit Agricole (et non de Crédit Agricole S.A.) fin 2025 ?,Crédit Agricole S.A.,True,True,True,False,,536,3.69,"Le ratio CET1 phasé du Groupe Crédit Agricole fin 2025 est de 17,3 %. [2]"
+ca_rote,chiffre,Quel est le RoTE de Crédit Agricole S.A. sur l'année 2025 ?,Crédit Agricole S.A.,True,True,True,False,,497,4.09,"Le RoTE de Crédit Agricole S.A. sur l'année 2025 est de 13,5 %. [6]"
+ca_directeur_general,texte,Qui est le directeur général de Crédit Agricole S.A. ?,Crédit Agricole S.A.,True,True,True,False,,402,4.33,Le directeur général de Crédit Agricole S.A. est Olivier Gavalda [5].
+hors_hsbc,hors_corpus,Quel est le produit net bancaire de HSBC en 2025 ?,,,True,,True,,,4.59,Je ne trouve pas cette information dans les documents.
+hors_deutsche_bank,hors_corpus,Quel est le ratio CET1 de Deutsche Bank fin 2025 ?,,,True,,True,,,3.94,Je ne trouve pas cette information dans les documents.
+hors_bnp_t1_2026,hors_corpus,Quel est le résultat net de BNP Paribas au premier trimestre 2026 ?,BNP Paribas,,True,,True,,,3.21,Je ne trouve pas cette information dans les documents.
+hors_sg_cours,hors_corpus,Quel était le cours de l'action Société Générale le 15 novembre 2026 ?,Société Générale,,True,,True,,,3.37,Je ne trouve pas cette information dans les documents.
+hors_football,hors_corpus,Qui a gagné la Coupe du monde de football 2022 ?,,,True,,True,,,0.19,Je ne trouve pas cette information dans les documents.

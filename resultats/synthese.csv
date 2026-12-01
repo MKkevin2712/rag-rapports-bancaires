@@ -1,0 +1,5 @@
+﻿modèle,découpage,recherche (%),exactitude questions répondables (%),citations correctes (%),refus corrects hors corpus (%),exactitude globale (%),réponses avec chiffre non vérifié,durée moyenne (s)
+qwen2.5:7b,caracteres,96.0,80.0,80.0,100.0,83.3,0,6.0
+mistral:7b,caracteres,96.0,84.0,76.0,100.0,86.7,0,4.7
+mistral:7b,recursif,96.0,72.0,76.0,100.0,76.7,0,5.0
+qwen2.5:7b,recursif,96.0,84.0,84.0,100.0,86.7,0,6.8

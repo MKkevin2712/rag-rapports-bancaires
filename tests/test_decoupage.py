@@ -4,7 +4,7 @@ Lancer : python -m pytest
 """
 import pytest
 
-from rag_rapports_bancaires.decoupage import decouper, decouper_pages
+from rag_rapports_bancaires.decoupage import decouper, decouper_pages, decouper_recursif
 
 # Un texte de test d'environ 4 000 caractères, dont chaque mot est différent
 TEXTE_LONG = " ".join(f"mot{i}" for i in range(600))
@@ -27,7 +27,7 @@ def test_aucun_morceau_trop_long():
 
 def test_deux_morceaux_voisins_se_chevauchent():
     morceaux = decouper(TEXTE_LONG, taille=1000, chevauchement=150)
-    for avant, apres in zip(morceaux, morceaux[1:]):
+    for avant, apres in zip(morceaux, morceaux[1:], strict=False):
         assert avant[-150:] == apres[:150]
 
 
@@ -61,3 +61,32 @@ def test_decouper_pages_garde_la_source():
     assert morceaux[0]["id"] == "sg_deu_2025.pdf-p12-0"
     assert morceaux[1]["id"] == "sg_deu_2025.pdf-p12-1"
     assert len({m["id"] for m in morceaux}) == 3  # chaque identifiant est unique
+
+
+# --- Séance 8 : découpage récursif de LangChain ---------------------------------------------------
+
+def test_recursif_respecte_la_taille():
+    morceaux = decouper_recursif(TEXTE_LONG, taille=1000, chevauchement=150)
+    assert len(morceaux) > 1
+    assert all(len(m) <= 1000 for m in morceaux)
+
+
+def test_recursif_ne_coupe_pas_les_mots():
+    # Le découpage par caractères coupe les mots ; le récursif coupe sur les espaces
+    mots = set(TEXTE_LONG.split())
+    for morceau in decouper_recursif(TEXTE_LONG, taille=1000, chevauchement=150):
+        assert set(morceau.split()) <= mots
+
+
+def test_recursif_coupe_entre_les_paragraphes():
+    paragraphe_1 = "Le ratio CET1 s'établit à 12,6 %. " * 20  # environ 700 caractères
+    paragraphe_2 = "Le coût du risque s'élève à 3 350 M€. " * 20
+    morceaux = decouper_recursif(paragraphe_1 + "\n\n" + paragraphe_2, taille=1000, chevauchement=150)
+    assert morceaux[0] == paragraphe_1.strip()
+
+
+def test_decouper_pages_methode_recursive():
+    pages = [{"banque": "BNP Paribas", "fichier": "bnp_deu_2025.pdf", "page": 8, "texte": TEXTE_LONG}]
+    morceaux = decouper_pages(pages, taille=1000, chevauchement=150, methode="recursif")
+    assert morceaux[0]["id"] == "bnp_deu_2025.pdf-p8-0"
+    assert all(m["page"] == 8 for m in morceaux)
