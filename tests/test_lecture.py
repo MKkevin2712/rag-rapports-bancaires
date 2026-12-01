@@ -9,6 +9,12 @@ def test_nettoyer_espaces_et_lignes_vides():
     assert nettoyer(brut) == "Ratio CET1 : 13,2 %\n\nRésultat net"
 
 
+def test_nettoyer_ligatures():
+    # Dans les PDF, « fi », « fl », « ff » sont souvent UN seul caractère spécial (une ligature)
+    brut = "Rapport ﬁnancier : ﬂux de trésorerie et coeﬀicient d'exploitation"
+    assert nettoyer(brut) == "Rapport financier : flux de trésorerie et coefficient d'exploitation"
+
+
 def test_lire_pdf(tmp_path):
     # On fabrique un petit PDF de 3 pages : une page de texte, une page vide, une autre page de texte
     chemin = tmp_path / "sg_deu_2025.pdf"

@@ -1,5 +1,6 @@
 """Séance 2 : lire le texte d'un PDF page par page."""
 import re
+import unicodedata
 from pathlib import Path
 
 import pymupdf
@@ -10,8 +11,9 @@ BANQUES = {"bnp": "BNP Paribas", "sg": "Société Générale", "ca": "Crédit Ag
 
 def nettoyer(texte: str) -> str:
     """Nettoie le texte brut extrait d'une page."""
-    # Espaces insécables (fréquents dans les PDF français, ex. "13,2 %") -> espaces normaux
-    texte = texte.replace(" ", " ").replace(" ", " ")
+    # Normalisation Unicode NFKC : remplace les caractères « spéciaux » par leur équivalent simple.
+    # Ligatures « ﬁ », « ﬂ », « ﬀ » -> « fi », « fl », « ff » ; espaces insécables -> espaces normaux.
+    texte = unicodedata.normalize("NFKC", texte)
 
     # Suites d'espaces ou de tabulations -> un seul espace ([ \t]+ = « un ou plusieurs espaces/tabulations »)
     texte = re.sub(r"[ \t]+", " ", texte)
