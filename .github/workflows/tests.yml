@@ -1,0 +1,27 @@
+# Intégration continue : à chaque push, GitHub installe le projet, vérifie le style et lance les tests.
+# Les tests n'ont besoin ni d'Ollama ni des PDF : ils tournent sur une machine GitHub vierge.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer uv et Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: uv sync --locked
+
+      - name: Vérifier le style (ruff)
+        run: uv run ruff check .
+
+      - name: Lancer les tests (pytest)
+        run: uv run pytest

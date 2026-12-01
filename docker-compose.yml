@@ -1,0 +1,16 @@
+# Lancer : docker compose up --build   puis ouvrir http://localhost:8501
+# Prérequis : Ollama lancé sur la machine hôte (avec qwen2.5:7b, mistral:7b et bge-m3),
+# PDF dans data/raw et base construite (scripts/preparer_corpus.py puis scripts/indexer.py).
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # nécessaire sous Linux, sans effet sous Windows et macOS
+    volumes:
+      - ./data:/app/data
+      - ./chroma:/app/chroma
+      - ./resultats:/app/resultats
